@@ -7,7 +7,11 @@ use Laravel\Fortify\Features;
 
 Route::inertia('/', 'welcome', [
     'canRegister' => Features::enabled(Features::registration()),
-])->name('home');
+])->name('welcome');
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::inertia('/home', 'home')->name('home');
+});
 
 Route::prefix('{current_team}')
     ->middleware(['auth', 'verified', EnsureTeamMembership::class])
